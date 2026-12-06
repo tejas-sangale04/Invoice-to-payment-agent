@@ -1,31 +1,13 @@
 
 import logging
 import secrets
+from typing import Annotated, Literal
 
-from typing import Literal, Annotated
-from app.services.firebase import init_firebase
-from fastapi import (
-    APIRouter,
-    HTTPException,
-    Header
-)
-
-from pydantic import (
-    BaseModel,
-    EmailStr,
-    Field,
-    SecretStr
-)
-
+from fastapi import APIRouter, Header, HTTPException
 from firebase_admin import auth
+from pydantic import BaseModel, EmailStr, Field, SecretStr
 
-from app.services.otp_service import (
-    create_otp,
-    verify_otp,
-    OTPError,
-    OTPRateLimitError
-)
-
+from app.services.otp_service import OTPError, OTPRateLimitError, create_otp, verify_otp
 
 logger = logging.getLogger(__name__)
 
@@ -93,12 +75,12 @@ def get_firebase_user(authorization):
 
         return auth.get_user(decoded["uid"])
 
-    except Exception:
+    except Exception as err:
 
         raise HTTPException(
             status_code=401,
             detail="Invalid authentication"
-        )
+        ) from err
 
 
 @router.post("/send")
@@ -164,7 +146,7 @@ def send_otp_endpoint(
             "challenge_id": challenge_id
         }
 
-    except OTPRateLimitError:
+    except OTPRateLimitError as err:
 
         if request.purpose == "forgot-password":
 
@@ -176,9 +158,9 @@ def send_otp_endpoint(
         raise HTTPException(
             status_code=429,
             detail="Please wait before requesting another OTP."
-        )
-
-    except OTPError:
+        ) from err
+ 
+    except OTPError as err: 
 
         logger.warning("OTP delivery failed")
 
@@ -192,7 +174,7 @@ def send_otp_endpoint(
         raise HTTPException(
             status_code=503,
             detail="Email service temporarily unavailable"
-        )
+        ) from err
 
 
 @router.post("/verify-signup")
@@ -260,12 +242,12 @@ def reset_password_endpoint(
 
         user = auth.get_user_by_email(email)
 
-    except auth.UserNotFoundError:
+    except auth.UserNotFoundError as err:
 
         raise HTTPException(
             status_code=400,
             detail="Invalid or expired OTP"
-        )
+        ) from err
 
     if user.disabled or not user.email_verified:
 

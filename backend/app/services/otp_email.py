@@ -1,12 +1,11 @@
 
 import os
+import secrets
 import smtplib
 import ssl
-import secrets
-
+from datetime import datetime
 from email.message import EmailMessage
 from email.utils import formataddr
-from datetime import datetime
 
 
 def generate_otp():

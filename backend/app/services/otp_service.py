@@ -1,14 +1,13 @@
 
-import os
-import hmac
 import hashlib
+import hmac
+import os
 import secrets
+from datetime import UTC, datetime, timedelta
 
-from datetime import datetime, timedelta, timezone
 from firebase_admin import firestore
 
 from app.services.otp_email import generate_otp, send_otp
-
 
 OTP_EXPIRY = int(os.getenv("OTP_EXPIRY_MINUTES", "5"))
 RESEND_SECONDS = int(os.getenv("OTP_RESEND_SECONDS", "60"))
@@ -77,7 +76,7 @@ def create_otp(email, purpose):
     @firestore.transactional
     def reserve_otp(transaction):
 
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
 
         snapshot = doc_ref.get(transaction=transaction)
 
@@ -133,7 +132,7 @@ def create_otp(email, purpose):
 
         send_otp(email, otp, purpose)
 
-    except Exception:
+    except Exception as err:
 
         @firestore.transactional
         def mark_failed(transaction):
@@ -153,7 +152,7 @@ def create_otp(email, purpose):
 
         mark_failed(db.transaction())
 
-        raise OTPError("Unable to send verification email.")
+        raise OTPError("Unable to send verification email.") from err
 
     @firestore.transactional
     def mark_sent(transaction):
@@ -216,7 +215,7 @@ def verify_otp(challenge_id, email, otp, purpose):
         if data.get("delivery_status") != "sent":
             return False
 
-        if datetime.now(timezone.utc) >= data["expires_at"]:
+        if datetime.now(UTC) >= data["expires_at"]:
             return False
 
         if data.get("attempts", 0) >= MAX_ATTEMPTS:
@@ -237,7 +236,7 @@ def verify_otp(challenge_id, email, otp, purpose):
 
         transaction.update(doc_ref, {
             "used": True,
-            "verified_at": datetime.now(timezone.utc)
+            "verified_at": datetime.now(UTC)
         })
 
         return True
