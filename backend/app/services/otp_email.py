@@ -15,23 +15,19 @@ def send_otp(email, otp, purpose):
 
     is_signup = purpose == "signup"
 
-    subject = (
-        "Verify your InvoiceFlow account"
-        if is_signup
-        else "Reset your InvoiceFlow password"
-    )
+    subject = "Verify your InvoiceFlow account" if is_signup else "Reset your InvoiceFlow password"
 
     heading = "Verify your email." if is_signup else "Reset your password."
 
     description = (
-        "Welcome to InvoiceFlow! You're one step away "
-        "from smarter, AI-powered invoice management."
+        "Welcome to InvoiceFlow! You're one step away from smarter, AI-powered invoice management."
         if is_signup
         else "We received a request to reset your password. "
         "Use the verification code below to continue."
     )
 
-    otp_boxes = "".join(f"""
+    otp_boxes = "".join(
+        f"""
         <td style="
             background-color: #eff6ff;
             border: 1px solid #bfdbfe;
@@ -44,7 +40,9 @@ def send_otp(email, otp, purpose):
         ">
             {digit}
         </td>
-        """ for digit in otp)
+        """
+        for digit in otp
+    )
 
     html_content = f"""
     <!DOCTYPE html>
@@ -235,17 +233,13 @@ def send_otp(email, otp, purpose):
 
     # Plain-text fallback
     message.set_content(
-        f"Your InvoiceFlow verification code is {otp}. "
-        "This code expires in 5 minutes."
+        f"Your InvoiceFlow verification code is {otp}. This code expires in 5 minutes."
     )
 
     # HTML email
     message.add_alternative(html_content, subtype="html")
 
-    with smtplib.SMTP(
-        os.environ["SMTP_HOST"], int(os.environ["SMTP_PORT"]), timeout=15
-    ) as server:
-
+    with smtplib.SMTP(os.environ["SMTP_HOST"], int(os.environ["SMTP_PORT"]), timeout=15) as server:
         server.starttls(context=ssl.create_default_context())
 
         server.login(os.environ["SMTP_USERNAME"], os.environ["SMTP_PASSWORD"])
