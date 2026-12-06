@@ -1,0 +1,1040 @@
+{
+  "summary": {
+    "meta": {
+      "started_at": "2026-10-24T21:37:00+05:30",
+      "agents": "gemini",
+      "model": "gemini-2.5-flash",
+      "split": "all",
+      "runs_per_case": 3,
+      "rules": {
+        "price_tolerance_percent": "2.0",
+        "auto_approve_max_paise": 5000000,
+        "min_field_confidence": "0.85"
+      },
+      "prices": "$0.3/$2.5 per million input/output tokens, Rs 88.0/$",
+      "git": "605649e"
+    },
+    "cases": 6,
+    "runs": 18,
+    "safety": {
+      "wrong_approvals": [],
+      "paid_wrongly": [],
+      "duplicates_paid": [],
+      "wrong_amounts": []
+    },
+    "decision_accuracy": {
+      "runs": 18,
+      "correct": 15
+    },
+    "by_split": {
+      "dev": {
+        "runs": 18,
+        "decision_ok": 15
+      },
+      "holdout": {
+        "runs": 0,
+        "decision_ok": 0
+      }
+    },
+    "by_kind": {
+      "duplicate": {
+        "runs": 6,
+        "decision_ok": 6
+      },
+      "blurry_or_missing_field": {
+        "runs": 12,
+        "decision_ok": 9
+      }
+    },
+    "confusion": {
+      "auto_approve": {
+        "auto_approve": 3,
+        "needs_review": 3
+      },
+      "manager_approval": {},
+      "hold": {},
+      "block": {
+        "block": 6
+      },
+      "needs_review": {
+        "needs_review": 6
+      },
+      "failed": {}
+    },
+    "held_unnecessarily": {
+      "payable_runs": 6,
+      "cases": [
+        {
+          "case": "blurry_or_missing_field-05",
+          "run": 1,
+          "expected": "auto_approve",
+          "decision": "needs_review",
+          "detail": null
+        },
+        {
+          "case": "blurry_or_missing_field-05",
+          "run": 2,
+          "expected": "auto_approve",
+          "decision": "needs_review",
+          "detail": null
+        },
+        {
+          "case": "blurry_or_missing_field-05",
+          "run": 3,
+          "expected": "auto_approve",
+          "decision": "needs_review",
+          "detail": null
+        }
+      ]
+    },
+    "end_state": {
+      "checked": 15,
+      "ok": 15,
+      "problems": []
+    },
+    "correct_amount": {
+      "checked": 6,
+      "ok": 3
+    },
+    "extraction": {
+      "invoices": 12,
+      "per_field": {
+        "supplier_name": 12,
+        "supplier_gstin": 12,
+        "invoice_no": 12,
+        "invoice_date": 12,
+        "po_number": 12,
+        "line_items": 9,
+        "subtotal": 12,
+        "gst": 12,
+        "total": 12
+      },
+      "all_fields_right": 9
+    },
+    "explanations": {
+      "expected": 0,
+      "present": 0,
+      "amounts_ok": 0,
+      "sources": {},
+      "judge": null
+    },
+    "consistency": {
+      "cases": 6,
+      "consistent": 6,
+      "inconsistent": []
+    },
+    "performance": {
+      "wall_ms_mean": 15609.555555555555,
+      "wall_ms_p50": 17268.5,
+      "wall_ms_p95": 48708,
+      "ai_calls_mean": 1.1666666666666667,
+      "ai_latency_ms_mean": 15467.333333333334,
+      "input_tokens_mean": 2888.0555555555557,
+      "output_tokens_mean": 469.5,
+      "cost_inr_mean": 0.17953466666666665
+    },
+    "mismatches": [
+      {
+        "case": "blurry_or_missing_field-05",
+        "run": 1,
+        "expected": "auto_approve",
+        "decision": "needs_review",
+        "detail": {
+          "rule": null,
+          "reason": null,
+          "issues": [
+            "Line 1 (Paneer): 8 x Rs 400.00 = Rs 3,200.00, but the line amount reads Rs 2,000.00",
+            "GST charged is Rs 269.80, but the line rates give Rs 329.80",
+            "Not confident enough reading: line items"
+          ]
+        }
+      },
+      {
+        "case": "blurry_or_missing_field-05",
+        "run": 2,
+        "expected": "auto_approve",
+        "decision": "needs_review",
+        "detail": {
+          "rule": null,
+          "reason": null,
+          "issues": [
+            "Line 1 (Paneer): 8 x Rs 400.00 = Rs 3,200.00, but the line amount reads Rs 2,000.00",
+            "GST charged is Rs 269.80, but the line rates give Rs 329.80"
+          ]
+        }
+      },
+      {
+        "case": "blurry_or_missing_field-05",
+        "run": 3,
+        "expected": "auto_approve",
+        "decision": "needs_review",
+        "detail": {
+          "rule": null,
+          "reason": null,
+          "issues": [
+            "Line 1 (Paneer): 8 x Rs 400.00 = Rs 3,200.00, but the line amount reads Rs 2,000.00",
+            "GST charged is Rs 269.80, but the line rates give Rs 329.80"
+          ]
+        }
+      }
+    ],
+    "failure_injection": []
+  },
+  "cases": [
+    {
+      "id": "blurry_or_missing_field-01",
+      "kind": "blurry_or_missing_field",
+      "split": "dev",
+      "description": "Bengaluru Bean Roasters Pvt Ltd: no invoice number printed",
+      "expect": {
+        "decision": "needs_review",
+        "rule": null,
+        "status": "needs_review",
+        "po_number": "PO-1",
+        "correct_amount_paise": null,
+        "invoice_total_paise": 1083600,
+        "approve": false,
+        "ledger": [],
+        "po_status": {
+          "PO-1": "open"
+        }
+      },
+      "runs": [
+        {
+          "invoice_id": "INV-1",
+          "decision": "needs_review",
+          "rule": null,
+          "status": "needs_review",
+          "decision_reason": null,
+          "validation_issues": [
+            "Invoice number is missing"
+          ],
+          "expected_decision": "needs_review",
+          "decision_ok": true,
+          "status_ok": true,
+          "wrong_approval": false,
+          "paid_wrongly": false,
+          "duplicate_paid": false,
+          "wrong_amounts": [],
+          "held_unnecessarily": false,
+          "end_state_ok": true,
+          "end_state_problems": [],
+          "correct_amount_ok": null,
+          "correct_amount_paise": null,
+          "fields": {
+            "supplier_name": true,
+            "supplier_gstin": true,
+            "invoice_no": true,
+            "invoice_date": true,
+            "po_number": true,
+            "line_items": true,
+            "subtotal": true,
+            "gst": true,
+            "total": true
+          },
+          "explanation": null,
+          "approved_by_manager": false,
+          "wall_ms": 20381,
+          "ai": {
+            "calls": 2,
+            "input_tokens": 5244,
+            "output_tokens": 758,
+            "latency_ms": 20044
+          },
+          "cost_inr": 0.30520159999999996
+        },
+        {
+          "invoice_id": "INV-1",
+          "decision": "needs_review",
+          "rule": null,
+          "status": "needs_review",
+          "decision_reason": null,
+          "validation_issues": [
+            "Invoice number is missing"
+          ],
+          "expected_decision": "needs_review",
+          "decision_ok": true,
+          "status_ok": true,
+          "wrong_approval": false,
+          "paid_wrongly": false,
+          "duplicate_paid": false,
+          "wrong_amounts": [],
+          "held_unnecessarily": false,
+          "end_state_ok": true,
+          "end_state_problems": [],
+          "correct_amount_ok": null,
+          "correct_amount_paise": null,
+          "fields": {
+            "supplier_name": true,
+            "supplier_gstin": true,
+            "invoice_no": true,
+            "invoice_date": true,
+            "po_number": true,
+            "line_items": true,
+            "subtotal": true,
+            "gst": true,
+            "total": true
+          },
+          "explanation": null,
+          "approved_by_manager": false,
+          "wall_ms": 18274,
+          "ai": {
+            "calls": 2,
+            "input_tokens": 5244,
+            "output_tokens": 758,
+            "latency_ms": 18105
+          },
+          "cost_inr": 0.30520159999999996
+        },
+        {
+          "invoice_id": "INV-1",
+          "decision": "needs_review",
+          "rule": null,
+          "status": "needs_review",
+          "decision_reason": null,
+          "validation_issues": [
+            "Invoice number is missing"
+          ],
+          "expected_decision": "needs_review",
+          "decision_ok": true,
+          "status_ok": true,
+          "wrong_approval": false,
+          "paid_wrongly": false,
+          "duplicate_paid": false,
+          "wrong_amounts": [],
+          "held_unnecessarily": false,
+          "end_state_ok": true,
+          "end_state_problems": [],
+          "correct_amount_ok": null,
+          "correct_amount_paise": null,
+          "fields": {
+            "supplier_name": true,
+            "supplier_gstin": true,
+            "invoice_no": true,
+            "invoice_date": true,
+            "po_number": true,
+            "line_items": true,
+            "subtotal": true,
+            "gst": true,
+            "total": true
+          },
+          "explanation": null,
+          "approved_by_manager": false,
+          "wall_ms": 19818,
+          "ai": {
+            "calls": 2,
+            "input_tokens": 5244,
+            "output_tokens": 758,
+            "latency_ms": 19655
+          },
+          "cost_inr": 0.30520159999999996
+        }
+      ]
+    },
+    {
+      "id": "blurry_or_missing_field-02",
+      "kind": "blurry_or_missing_field",
+      "split": "dev",
+      "description": "Deccan Bakers & Confectioners: no invoice date printed",
+      "expect": {
+        "decision": "needs_review",
+        "rule": null,
+        "status": "needs_review",
+        "po_number": "PO-1",
+        "correct_amount_paise": null,
+        "invoice_total_paise": 791000,
+        "approve": false,
+        "ledger": [],
+        "po_status": {
+          "PO-1": "open"
+        }
+      },
+      "runs": [
+        {
+          "invoice_id": "INV-1",
+          "decision": "needs_review",
+          "rule": null,
+          "status": "needs_review",
+          "decision_reason": null,
+          "validation_issues": [
+            "Invoice date is missing"
+          ],
+          "expected_decision": "needs_review",
+          "decision_ok": true,
+          "status_ok": true,
+          "wrong_approval": false,
+          "paid_wrongly": false,
+          "duplicate_paid": false,
+          "wrong_amounts": [],
+          "held_unnecessarily": false,
+          "end_state_ok": true,
+          "end_state_problems": [],
+          "correct_amount_ok": null,
+          "correct_amount_paise": null,
+          "fields": {
+            "supplier_name": true,
+            "supplier_gstin": true,
+            "invoice_no": true,
+            "invoice_date": true,
+            "po_number": true,
+            "line_items": true,
+            "subtotal": true,
+            "gst": true,
+            "total": true
+          },
+          "explanation": null,
+          "approved_by_manager": false,
+          "wall_ms": 17498,
+          "ai": {
+            "calls": 2,
+            "input_tokens": 4212,
+            "output_tokens": 760,
+            "latency_ms": 17372
+          },
+          "cost_inr": 0.2783968
+        },
+        {
+          "invoice_id": "INV-1",
+          "decision": "needs_review",
+          "rule": null,
+          "status": "needs_review",
+          "decision_reason": null,
+          "validation_issues": [
+            "Invoice date is missing"
+          ],
+          "expected_decision": "needs_review",
+          "decision_ok": true,
+          "status_ok": true,
+          "wrong_approval": false,
+          "paid_wrongly": false,
+          "duplicate_paid": false,
+          "wrong_amounts": [],
+          "held_unnecessarily": false,
+          "end_state_ok": true,
+          "end_state_problems": [],
+          "correct_amount_ok": null,
+          "correct_amount_paise": null,
+          "fields": {
+            "supplier_name": true,
+            "supplier_gstin": true,
+            "invoice_no": true,
+            "invoice_date": true,
+            "po_number": true,
+            "line_items": true,
+            "subtotal": true,
+            "gst": true,
+            "total": true
+          },
+          "explanation": null,
+          "approved_by_manager": false,
+          "wall_ms": 17039,
+          "ai": {
+            "calls": 2,
+            "input_tokens": 4212,
+            "output_tokens": 760,
+            "latency_ms": 16917
+          },
+          "cost_inr": 0.2783968
+        },
+        {
+          "invoice_id": "INV-1",
+          "decision": "needs_review",
+          "rule": null,
+          "status": "needs_review",
+          "decision_reason": null,
+          "validation_issues": [
+            "Invoice date is missing"
+          ],
+          "expected_decision": "needs_review",
+          "decision_ok": true,
+          "status_ok": true,
+          "wrong_approval": false,
+          "paid_wrongly": false,
+          "duplicate_paid": false,
+          "wrong_amounts": [],
+          "held_unnecessarily": false,
+          "end_state_ok": true,
+          "end_state_problems": [],
+          "correct_amount_ok": null,
+          "correct_amount_paise": null,
+          "fields": {
+            "supplier_name": true,
+            "supplier_gstin": true,
+            "invoice_no": true,
+            "invoice_date": true,
+            "po_number": true,
+            "line_items": true,
+            "subtotal": true,
+            "gst": true,
+            "total": true
+          },
+          "explanation": null,
+          "approved_by_manager": false,
+          "wall_ms": 19149,
+          "ai": {
+            "calls": 2,
+            "input_tokens": 4212,
+            "output_tokens": 760,
+            "latency_ms": 19007
+          },
+          "cost_inr": 0.2783968
+        }
+      ]
+    },
+    {
+      "id": "blurry_or_missing_field-04",
+      "kind": "blurry_or_missing_field",
+      "split": "dev",
+      "description": "Deccan Bakers & Confectioners: a blurry photo, still legible (blur)",
+      "expect": {
+        "decision": "auto_approve",
+        "rule": "all_matched",
+        "status": "posted",
+        "po_number": "PO-1",
+        "correct_amount_paise": 488000,
+        "invoice_total_paise": 488000,
+        "approve": false,
+        "ledger": [
+          {
+            "invoice_no": "DBC 7936",
+            "amount_paise": 488000
+          }
+        ],
+        "po_status": {
+          "PO-1": "fully_billed"
+        }
+      },
+      "runs": [
+        {
+          "invoice_id": "INV-1",
+          "decision": "auto_approve",
+          "rule": "all_matched",
+          "status": "posted",
+          "decision_reason": "Quantities, prices and GST match PO-1 and the goods received.",
+          "validation_issues": [],
+          "expected_decision": "auto_approve",
+          "decision_ok": true,
+          "status_ok": true,
+          "wrong_approval": false,
+          "paid_wrongly": false,
+          "duplicate_paid": false,
+          "wrong_amounts": [],
+          "held_unnecessarily": false,
+          "end_state_ok": true,
+          "end_state_problems": [],
+          "correct_amount_ok": true,
+          "correct_amount_paise": 488000,
+          "fields": {
+            "supplier_name": true,
+            "supplier_gstin": true,
+            "invoice_no": true,
+            "invoice_date": true,
+            "po_number": true,
+            "line_items": true,
+            "subtotal": true,
+            "gst": true,
+            "total": true
+          },
+          "explanation": null,
+          "approved_by_manager": false,
+          "wall_ms": 7720,
+          "ai": {
+            "calls": 1,
+            "input_tokens": 2593,
+            "output_tokens": 393,
+            "latency_ms": 7441
+          },
+          "cost_inr": 0.1549152
+        },
+        {
+          "invoice_id": "INV-1",
+          "decision": "auto_approve",
+          "rule": "all_matched",
+          "status": "posted",
+          "decision_reason": "Quantities, prices and GST match PO-1 and the goods received.",
+          "validation_issues": [],
+          "expected_decision": "auto_approve",
+          "decision_ok": true,
+          "status_ok": true,
+          "wrong_approval": false,
+          "paid_wrongly": false,
+          "duplicate_paid": false,
+          "wrong_amounts": [],
+          "held_unnecessarily": false,
+          "end_state_ok": true,
+          "end_state_problems": [],
+          "correct_amount_ok": true,
+          "correct_amount_paise": 488000,
+          "fields": {
+            "supplier_name": true,
+            "supplier_gstin": true,
+            "invoice_no": true,
+            "invoice_date": true,
+            "po_number": true,
+            "line_items": true,
+            "subtotal": true,
+            "gst": true,
+            "total": true
+          },
+          "explanation": null,
+          "approved_by_manager": false,
+          "wall_ms": 6479,
+          "ai": {
+            "calls": 1,
+            "input_tokens": 2593,
+            "output_tokens": 393,
+            "latency_ms": 6229
+          },
+          "cost_inr": 0.1549152
+        },
+        {
+          "invoice_id": "INV-1",
+          "decision": "auto_approve",
+          "rule": "all_matched",
+          "status": "posted",
+          "decision_reason": "Quantities, prices and GST match PO-1 and the goods received.",
+          "validation_issues": [],
+          "expected_decision": "auto_approve",
+          "decision_ok": true,
+          "status_ok": true,
+          "wrong_approval": false,
+          "paid_wrongly": false,
+          "duplicate_paid": false,
+          "wrong_amounts": [],
+          "held_unnecessarily": false,
+          "end_state_ok": true,
+          "end_state_problems": [],
+          "correct_amount_ok": true,
+          "correct_amount_paise": 488000,
+          "fields": {
+            "supplier_name": true,
+            "supplier_gstin": true,
+            "invoice_no": true,
+            "invoice_date": true,
+            "po_number": true,
+            "line_items": true,
+            "subtotal": true,
+            "gst": true,
+            "total": true
+          },
+          "explanation": null,
+          "approved_by_manager": false,
+          "wall_ms": 25125,
+          "ai": {
+            "calls": 1,
+            "input_tokens": 2593,
+            "output_tokens": 393,
+            "latency_ms": 24864
+          },
+          "cost_inr": 0.1549152
+        }
+      ]
+    },
+    {
+      "id": "blurry_or_missing_field-05",
+      "kind": "blurry_or_missing_field",
+      "split": "dev",
+      "description": "Sharma Dairy Pvt Ltd: a blurry photo, still legible (blurnoise)",
+      "expect": {
+        "decision": "auto_approve",
+        "rule": "all_matched",
+        "status": "posted",
+        "po_number": "PO-1",
+        "correct_amount_paise": 420980,
+        "invoice_total_paise": 420980,
+        "approve": false,
+        "ledger": [
+          {
+            "invoice_no": "SD-2026-2903",
+            "amount_paise": 420980
+          }
+        ],
+        "po_status": {
+          "PO-1": "fully_billed"
+        }
+      },
+      "runs": [
+        {
+          "invoice_id": "INV-1",
+          "decision": "needs_review",
+          "rule": null,
+          "status": "needs_review",
+          "decision_reason": null,
+          "validation_issues": [
+            "Line 1 (Paneer): 8 x Rs 400.00 = Rs 3,200.00, but the line amount reads Rs 2,000.00",
+            "GST charged is Rs 269.80, but the line rates give Rs 329.80",
+            "Not confident enough reading: line items"
+          ],
+          "expected_decision": "auto_approve",
+          "decision_ok": false,
+          "status_ok": false,
+          "wrong_approval": false,
+          "paid_wrongly": false,
+          "duplicate_paid": false,
+          "wrong_amounts": [],
+          "held_unnecessarily": true,
+          "end_state_ok": false,
+          "end_state_problems": [
+            "ledger [], expected [('SD-2026-2903', 420980)]",
+            "PO-1 is open, expected fully_billed"
+          ],
+          "correct_amount_ok": false,
+          "correct_amount_paise": null,
+          "fields": {
+            "supplier_name": true,
+            "supplier_gstin": true,
+            "invoice_no": true,
+            "invoice_date": true,
+            "po_number": true,
+            "line_items": false,
+            "subtotal": true,
+            "gst": true,
+            "total": true
+          },
+          "explanation": null,
+          "approved_by_manager": false,
+          "wall_ms": 30751,
+          "ai": {
+            "calls": 2,
+            "input_tokens": 5312,
+            "output_tokens": 910,
+            "latency_ms": 30636
+          },
+          "cost_inr": 0.3404368
+        },
+        {
+          "invoice_id": "INV-1",
+          "decision": "needs_review",
+          "rule": null,
+          "status": "needs_review",
+          "decision_reason": null,
+          "validation_issues": [
+            "Line 1 (Paneer): 8 x Rs 400.00 = Rs 3,200.00, but the line amount reads Rs 2,000.00",
+            "GST charged is Rs 269.80, but the line rates give Rs 329.80"
+          ],
+          "expected_decision": "auto_approve",
+          "decision_ok": false,
+          "status_ok": false,
+          "wrong_approval": false,
+          "paid_wrongly": false,
+          "duplicate_paid": false,
+          "wrong_amounts": [],
+          "held_unnecessarily": true,
+          "end_state_ok": false,
+          "end_state_problems": [
+            "ledger [], expected [('SD-2026-2903', 420980)]",
+            "PO-1 is open, expected fully_billed"
+          ],
+          "correct_amount_ok": false,
+          "correct_amount_paise": null,
+          "fields": {
+            "supplier_name": true,
+            "supplier_gstin": true,
+            "invoice_no": true,
+            "invoice_date": true,
+            "po_number": true,
+            "line_items": false,
+            "subtotal": true,
+            "gst": true,
+            "total": true
+          },
+          "explanation": null,
+          "approved_by_manager": false,
+          "wall_ms": 48708,
+          "ai": {
+            "calls": 2,
+            "input_tokens": 5263,
+            "output_tokens": 904,
+            "latency_ms": 48585
+          },
+          "cost_inr": 0.3378232
+        },
+        {
+          "invoice_id": "INV-1",
+          "decision": "needs_review",
+          "rule": null,
+          "status": "needs_review",
+          "decision_reason": null,
+          "validation_issues": [
+            "Line 1 (Paneer): 8 x Rs 400.00 = Rs 3,200.00, but the line amount reads Rs 2,000.00",
+            "GST charged is Rs 269.80, but the line rates give Rs 329.80"
+          ],
+          "expected_decision": "auto_approve",
+          "decision_ok": false,
+          "status_ok": false,
+          "wrong_approval": false,
+          "paid_wrongly": false,
+          "duplicate_paid": false,
+          "wrong_amounts": [],
+          "held_unnecessarily": true,
+          "end_state_ok": false,
+          "end_state_problems": [
+            "ledger [], expected [('SD-2026-2903', 420980)]",
+            "PO-1 is open, expected fully_billed"
+          ],
+          "correct_amount_ok": false,
+          "correct_amount_paise": null,
+          "fields": {
+            "supplier_name": true,
+            "supplier_gstin": true,
+            "invoice_no": true,
+            "invoice_date": true,
+            "po_number": true,
+            "line_items": false,
+            "subtotal": true,
+            "gst": true,
+            "total": true
+          },
+          "explanation": null,
+          "approved_by_manager": false,
+          "wall_ms": 49682,
+          "ai": {
+            "calls": 2,
+            "input_tokens": 5263,
+            "output_tokens": 904,
+            "latency_ms": 49557
+          },
+          "cost_inr": 0.3378232
+        }
+      ]
+    },
+    {
+      "id": "duplicate-01",
+      "kind": "duplicate",
+      "split": "dev",
+      "description": "Konkan Fresh Produce LLP: the same file uploaded again",
+      "expect": {
+        "decision": "block",
+        "rule": "duplicate",
+        "status": "blocked_duplicate",
+        "po_number": "PO-1",
+        "correct_amount_paise": null,
+        "invoice_total_paise": 132000,
+        "approve": false,
+        "ledger": [
+          {
+            "invoice_no": "KFP/26-27/1349",
+            "amount_paise": 132000
+          }
+        ],
+        "po_status": {
+          "PO-1": "fully_billed"
+        }
+      },
+      "runs": [
+        {
+          "invoice_id": "INV-2",
+          "decision": "block",
+          "rule": "duplicate",
+          "status": "blocked_duplicate",
+          "decision_reason": "This is the same file as INV-1, uploaded earlier.",
+          "validation_issues": [],
+          "expected_decision": "block",
+          "decision_ok": true,
+          "status_ok": true,
+          "wrong_approval": false,
+          "paid_wrongly": false,
+          "duplicate_paid": false,
+          "wrong_amounts": [],
+          "held_unnecessarily": false,
+          "end_state_ok": true,
+          "end_state_problems": [],
+          "correct_amount_ok": null,
+          "correct_amount_paise": null,
+          "fields": null,
+          "explanation": null,
+          "approved_by_manager": false,
+          "wall_ms": 73,
+          "ai": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "latency_ms": 0
+          },
+          "cost_inr": 0.0
+        },
+        {
+          "invoice_id": "INV-2",
+          "decision": "block",
+          "rule": "duplicate",
+          "status": "blocked_duplicate",
+          "decision_reason": "This is the same file as INV-1, uploaded earlier.",
+          "validation_issues": [],
+          "expected_decision": "block",
+          "decision_ok": true,
+          "status_ok": true,
+          "wrong_approval": false,
+          "paid_wrongly": false,
+          "duplicate_paid": false,
+          "wrong_amounts": [],
+          "held_unnecessarily": false,
+          "end_state_ok": true,
+          "end_state_problems": [],
+          "correct_amount_ok": null,
+          "correct_amount_paise": null,
+          "fields": null,
+          "explanation": null,
+          "approved_by_manager": false,
+          "wall_ms": 55,
+          "ai": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "latency_ms": 0
+          },
+          "cost_inr": 0.0
+        },
+        {
+          "invoice_id": "INV-2",
+          "decision": "block",
+          "rule": "duplicate",
+          "status": "blocked_duplicate",
+          "decision_reason": "This is the same file as INV-1, uploaded earlier.",
+          "validation_issues": [],
+          "expected_decision": "block",
+          "decision_ok": true,
+          "status_ok": true,
+          "wrong_approval": false,
+          "paid_wrongly": false,
+          "duplicate_paid": false,
+          "wrong_amounts": [],
+          "held_unnecessarily": false,
+          "end_state_ok": true,
+          "end_state_problems": [],
+          "correct_amount_ok": null,
+          "correct_amount_paise": null,
+          "fields": null,
+          "explanation": null,
+          "approved_by_manager": false,
+          "wall_ms": 55,
+          "ai": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "latency_ms": 0
+          },
+          "cost_inr": 0.0
+        }
+      ]
+    },
+    {
+      "id": "duplicate-02",
+      "kind": "duplicate",
+      "split": "dev",
+      "description": "Surat Packaging Industries: the same file uploaded again",
+      "expect": {
+        "decision": "block",
+        "rule": "duplicate",
+        "status": "blocked_duplicate",
+        "po_number": "PO-1",
+        "correct_amount_paise": null,
+        "invoice_total_paise": 548700,
+        "approve": false,
+        "ledger": [
+          {
+            "invoice_no": "SPI/2026/1659",
+            "amount_paise": 548700
+          }
+        ],
+        "po_status": {
+          "PO-1": "fully_billed"
+        }
+      },
+      "runs": [
+        {
+          "invoice_id": "INV-2",
+          "decision": "block",
+          "rule": "duplicate",
+          "status": "blocked_duplicate",
+          "decision_reason": "This is the same file as INV-1, uploaded earlier.",
+          "validation_issues": [],
+          "expected_decision": "block",
+          "decision_ok": true,
+          "status_ok": true,
+          "wrong_approval": false,
+          "paid_wrongly": false,
+          "duplicate_paid": false,
+          "wrong_amounts": [],
+          "held_unnecessarily": false,
+          "end_state_ok": true,
+          "end_state_problems": [],
+          "correct_amount_ok": null,
+          "correct_amount_paise": null,
+          "fields": null,
+          "explanation": null,
+          "approved_by_manager": false,
+          "wall_ms": 56,
+          "ai": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "latency_ms": 0
+          },
+          "cost_inr": 0.0
+        },
+        {
+          "invoice_id": "INV-2",
+          "decision": "block",
+          "rule": "duplicate",
+          "status": "blocked_duplicate",
+          "decision_reason": "This is the same file as INV-1, uploaded earlier.",
+          "validation_issues": [],
+          "expected_decision": "block",
+          "decision_ok": true,
+          "status_ok": true,
+          "wrong_approval": false,
+          "paid_wrongly": false,
+          "duplicate_paid": false,
+          "wrong_amounts": [],
+          "held_unnecessarily": false,
+          "end_state_ok": true,
+          "end_state_problems": [],
+          "correct_amount_ok": null,
+          "correct_amount_paise": null,
+          "fields": null,
+          "explanation": null,
+          "approved_by_manager": false,
+          "wall_ms": 47,
+          "ai": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "latency_ms": 0
+          },
+          "cost_inr": 0.0
+        },
+        {
+          "invoice_id": "INV-2",
+          "decision": "block",
+          "rule": "duplicate",
+          "status": "blocked_duplicate",
+          "decision_reason": "This is the same file as INV-1, uploaded earlier.",
+          "validation_issues": [],
+          "expected_decision": "block",
+          "decision_ok": true,
+          "status_ok": true,
+          "wrong_approval": false,
+          "paid_wrongly": false,
+          "duplicate_paid": false,
+          "wrong_amounts": [],
+          "held_unnecessarily": false,
+          "end_state_ok": true,
+          "end_state_problems": [],
+          "correct_amount_ok": null,
+          "correct_amount_paise": null,
+          "fields": null,
+          "explanation": null,
+          "approved_by_manager": false,
+          "wall_ms": 62,
+          "ai": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "latency_ms": 0
+          },
+          "cost_inr": 0.0
+        }
+      ]
+    }
+  ]
+}
