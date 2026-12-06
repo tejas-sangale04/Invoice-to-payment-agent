@@ -1,4 +1,3 @@
-
 import hashlib
 import hmac
 import os
@@ -39,19 +38,13 @@ def get_document_id(email, purpose):
 
     value = f"{normalize_email(email)}:{purpose}"
 
-    return hmac.new(
-        get_secret(),
-        value.encode(),
-        hashlib.sha256
-    ).hexdigest()
+    return hmac.new(get_secret(), value.encode(), hashlib.sha256).hexdigest()
 
 
 def hash_otp(challenge_id, otp):
 
     return hmac.new(
-        get_secret(),
-        f"otp:{challenge_id}:{otp}".encode(),
-        hashlib.sha256
+        get_secret(), f"otp:{challenge_id}:{otp}".encode(), hashlib.sha256
     ).hexdigest()
 
 
@@ -69,9 +62,7 @@ def create_otp(email, purpose):
 
     document_id = get_document_id(email, purpose)
 
-    doc_ref = db.collection(
-        "otp_verifications"
-    ).document(document_id)
+    doc_ref = db.collection("otp_verifications").document(document_id)
 
     @firestore.transactional
     def reserve_otp(transaction):
@@ -89,42 +80,37 @@ def create_otp(email, purpose):
 
             last_sent = data.get("created_at")
 
-            if last_sent and (
-                now - last_sent
-            ).total_seconds() < RESEND_SECONDS:
+            if last_sent and (now - last_sent).total_seconds() < RESEND_SECONDS:
 
-                raise OTPRateLimitError(
-                    "Please wait before requesting another OTP."
-                )
+                raise OTPRateLimitError("Please wait before requesting another OTP.")
 
             previous_window = data.get("window_start")
 
-            if previous_window and (
-                now - previous_window
-            ).total_seconds() < 3600:
+            if previous_window and (now - previous_window).total_seconds() < 3600:
 
                 window_start = previous_window
                 request_count = data.get("request_count", 0)
 
             if request_count >= MAX_REQUESTS:
 
-                raise OTPRateLimitError(
-                    "Too many OTP requests. Try again later."
-                )
+                raise OTPRateLimitError("Too many OTP requests. Try again later.")
 
-        transaction.set(doc_ref, {
-            "email": email,
-            "purpose": purpose,
-            "challenge_id": challenge_id,
-            "otp_hash": hash_otp(challenge_id, otp),
-            "created_at": now,
-            "expires_at": now + timedelta(minutes=OTP_EXPIRY),
-            "attempts": 0,
-            "used": False,
-            "delivery_status": "pending",
-            "window_start": window_start,
-            "request_count": request_count + 1
-        })
+        transaction.set(
+            doc_ref,
+            {
+                "email": email,
+                "purpose": purpose,
+                "challenge_id": challenge_id,
+                "otp_hash": hash_otp(challenge_id, otp),
+                "created_at": now,
+                "expires_at": now + timedelta(minutes=OTP_EXPIRY),
+                "attempts": 0,
+                "used": False,
+                "delivery_status": "pending",
+                "window_start": window_start,
+                "request_count": request_count + 1,
+            },
+        )
 
     reserve_otp(db.transaction())
 
@@ -145,10 +131,9 @@ def create_otp(email, purpose):
 
                 if data.get("challenge_id") == challenge_id:
 
-                    transaction.update(doc_ref, {
-                        "delivery_status": "failed",
-                        "used": True
-                    })
+                    transaction.update(
+                        doc_ref, {"delivery_status": "failed", "used": True}
+                    )
 
         mark_failed(db.transaction())
 
@@ -165,9 +150,7 @@ def create_otp(email, purpose):
 
             if data.get("challenge_id") == challenge_id:
 
-                transaction.update(doc_ref, {
-                    "delivery_status": "sent"
-                })
+                transaction.update(doc_ref, {"delivery_status": "sent"})
 
     mark_sent(db.transaction())
 
@@ -186,9 +169,9 @@ def verify_otp(challenge_id, email, otp, purpose):
 
     db = get_db()
 
-    doc_ref = db.collection(
-        "otp_verifications"
-    ).document(get_document_id(email, purpose))
+    doc_ref = db.collection("otp_verifications").document(
+        get_document_id(email, purpose)
+    )
 
     @firestore.transactional
     def verify(transaction):
@@ -223,21 +206,13 @@ def verify_otp(challenge_id, email, otp, purpose):
 
         entered_hash = hash_otp(challenge_id, otp)
 
-        if not hmac.compare_digest(
-            entered_hash,
-            data["otp_hash"]
-        ):
+        if not hmac.compare_digest(entered_hash, data["otp_hash"]):
 
-            transaction.update(doc_ref, {
-                "attempts": data.get("attempts", 0) + 1
-            })
+            transaction.update(doc_ref, {"attempts": data.get("attempts", 0) + 1})
 
             return False
 
-        transaction.update(doc_ref, {
-            "used": True,
-            "verified_at": datetime.now(UTC)
-        })
+        transaction.update(doc_ref, {"used": True, "verified_at": datetime.now(UTC)})
 
         return True
 

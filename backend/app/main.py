@@ -16,10 +16,7 @@ def create_app() -> FastAPI:
     app = FastAPI(title=settings.app_name, version="0.1.0")
     firebase_app = init_firebase()
 
-    print(
-    f"Firebase initialized: {firebase_app.project_id}",
-    flush=True
-    )
+    print(f"Firebase initialized: {firebase_app.project_id}", flush=True)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,

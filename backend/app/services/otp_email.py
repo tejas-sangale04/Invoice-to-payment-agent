@@ -1,4 +1,3 @@
-
 import os
 import secrets
 import smtplib
@@ -22,11 +21,7 @@ def send_otp(email, otp, purpose):
         else "Reset your InvoiceFlow password"
     )
 
-    heading = (
-        "Verify your email."
-        if is_signup
-        else "Reset your password."
-    )
+    heading = "Verify your email." if is_signup else "Reset your password."
 
     description = (
         "Welcome to InvoiceFlow! You're one step away "
@@ -36,8 +31,7 @@ def send_otp(email, otp, purpose):
         "Use the verification code below to continue."
     )
 
-    otp_boxes = "".join(
-        f"""
+    otp_boxes = "".join(f"""
         <td style="
             background-color: #eff6ff;
             border: 1px solid #bfdbfe;
@@ -50,9 +44,7 @@ def send_otp(email, otp, purpose):
         ">
             {digit}
         </td>
-        """
-        for digit in otp
-    )
+        """ for digit in otp)
 
     html_content = f"""
     <!DOCTYPE html>
@@ -234,10 +226,9 @@ def send_otp(email, otp, purpose):
 
     message = EmailMessage()
 
-    message["From"] = formataddr((
-        os.getenv("EMAIL_FROM_NAME", "InvoiceFlow"),
-        os.environ["EMAIL_FROM"]
-    ))
+    message["From"] = formataddr(
+        (os.getenv("EMAIL_FROM_NAME", "InvoiceFlow"), os.environ["EMAIL_FROM"])
+    )
 
     message["To"] = email
     message["Subject"] = subject
@@ -249,24 +240,14 @@ def send_otp(email, otp, purpose):
     )
 
     # HTML email
-    message.add_alternative(
-        html_content,
-        subtype="html"
-    )
+    message.add_alternative(html_content, subtype="html")
 
     with smtplib.SMTP(
-        os.environ["SMTP_HOST"],
-        int(os.environ["SMTP_PORT"]),
-        timeout=15
+        os.environ["SMTP_HOST"], int(os.environ["SMTP_PORT"]), timeout=15
     ) as server:
 
-        server.starttls(
-            context=ssl.create_default_context()
-        )
+        server.starttls(context=ssl.create_default_context())
 
-        server.login(
-            os.environ["SMTP_USERNAME"],
-            os.environ["SMTP_PASSWORD"]
-        )
+        server.login(os.environ["SMTP_USERNAME"], os.environ["SMTP_PASSWORD"])
 
         server.send_message(message)
