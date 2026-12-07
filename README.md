@@ -1,4 +1,4 @@
-# InvoiceFlow
+# VeriLedger
 
 An agent-based accounts-payable system. Staff create purchase orders and record deliveries; when a supplier invoice is uploaded in the app, an AI agent reads it, runs a 3-way match (PO, goods receipt, invoice) and routes it to auto-approve, manager approval, hold, block or review. Payments are tracked inside the app.
 

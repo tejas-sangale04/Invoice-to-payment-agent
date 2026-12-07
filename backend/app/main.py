@@ -7,7 +7,7 @@ from app.core.config import get_settings
 from app.core.errors import register_error_handlers
 from app.core.logging import configure_logging
 from app.services.firebase import init_firebase
-
+from app.api.admin import router as admin_router
 
 def create_app() -> FastAPI:
     settings = get_settings()
@@ -34,6 +34,7 @@ def create_app() -> FastAPI:
     app.include_router(tasks.router)
     app.include_router(files.router)
     app.include_router(otp_router)
+    app.include_router(admin_router)
     return app
 
 

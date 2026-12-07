@@ -17,12 +17,15 @@ import { PurchaseOrderDetailPage } from '@/pages/purchase-orders/PurchaseOrderDe
 import { PurchaseOrdersPage } from '@/pages/purchase-orders/PurchaseOrdersPage'
 import { SuppliersPage } from '@/pages/suppliers/SuppliersPage'
 import { ForgotPasswordPage } from '@/pages/ForgotPasswordPage'
-
+import { SignupPage } from '@/pages/SignupPage'
+import UserManagementPage from "@/pages/admin/UserManagementPage";
 
 export default function App() {
+ 
   return (
     <Routes>
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/signup" element={<SignupPage />} />
       <Route path="/forgot-password" element={<ForgotPasswordPage />}/>
       <Route
         element={
@@ -31,7 +34,15 @@ export default function App() {
           </RequireAuth>
         }
       >
-        <Route index element={<HomePage />} />
+       <Route index element={<HomePage />} />
+      <Route
+        path="/admin/users"
+        element={
+          <RequireAuth minimum="admin">
+            <UserManagementPage />
+          </RequireAuth>
+        }
+      />
 
         <Route path="purchase-orders" element={<RequireAuth minimum="staff"><PurchaseOrdersPage /></RequireAuth>} />
         <Route path="purchase-orders/new" element={<RequireAuth minimum="staff"><CreatePurchaseOrderPage /></RequireAuth>} />

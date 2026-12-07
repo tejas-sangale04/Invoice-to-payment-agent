@@ -47,5 +47,12 @@ export const NAV: { section: string; items: NavItem[] }[] = [
       { to: '/dashboard', label: 'Dashboard', icon: BarChart3, minimum: 'manager' },
     ],
   },
-  { section: 'Admin', items: [{ to: '/settings/rules', label: 'Business rules', icon: Settings2, minimum: 'admin' }] },
+  { section: 'Admin', items: [{ to: '/settings/rules', label: 'Business rules', icon: Settings2, minimum: 'admin' },
+    {
+  to: '/admin/users',
+  label: 'User management',
+  icon: Users,
+  minimum: 'admin',
+},
+  ] },
 ]

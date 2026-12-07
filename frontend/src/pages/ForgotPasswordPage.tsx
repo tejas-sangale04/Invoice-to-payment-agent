@@ -281,14 +281,14 @@ export function ForgotPasswordPage() {
 
   return (
     <main className="flex min-h-svh items-center justify-center bg-background p-6">
-      <div className="w-full max-w-sm">
+      <div className="w-full max-w-md rounded-2xl border border-border bg-background p-8 shadow-sm">
 
         {/* Branding */}
         <div className="mb-8 flex items-center justify-center gap-3">
           <BrandMark />
 
           <span className="text-lg font-semibold">
-            InvoiceFlow
+            VeriLedger
           </span>
         </div>
 

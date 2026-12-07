@@ -1,6 +1,6 @@
-# Build Prompt: InvoiceFlow — AI Invoice-to-Payment (Procure-to-Pay) Agent
+# Build Prompt: VeriLedger — AI Invoice-to-Payment (Procure-to-Pay) Agent
 
-> Paste this whole file into your AI coding assistant, or save it in the repo root as `PROJECT_CONTEXT.md`. "InvoiceFlow" is a working name; rename it freely.
+> Paste this whole file into your AI coding assistant, or save it in the repo root as `PROJECT_CONTEXT.md`. "VeriLedger" is a working name; rename it freely.
 
 ---
 
@@ -31,7 +31,7 @@ Companies must check supplier invoices before paying them. The standard check is
 | Goods Receipt (GR) | What actually arrived | Staff, when delivery arrives |
 | Invoice | What the supplier is charging | Supplier (PDF) |
 
-InvoiceFlow lets staff create POs and record deliveries. When a supplier invoice PDF is uploaded, an AI agent:
+VeriLedger lets staff create POs and record deliveries. When a supplier invoice PDF is uploaded, an AI agent:
 1. checks for duplicates
 2. reads the PDF with Gemini
 3. validates the extracted data with code

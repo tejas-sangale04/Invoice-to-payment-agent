@@ -30,27 +30,46 @@ export function LoginPage() {
   const [submitting, setSubmitting] = useState(false)
 
   const from = (location.state as { from?: string } | null)?.from ?? '/'
-  if (user) return <Navigate to={from} replace />
+  if (user && !user.emailVerified) {
+  return <Navigate to="/signup" replace />
+}
+
+if (user) {
+  return <Navigate to={from} replace />
+}
 
   async function onSubmit(e: FormEvent) {
-    e.preventDefault()
-    setError(null)
-    setSubmitting(true)
-    try {
-      await signInWithEmailAndPassword(auth, email, password)
-      navigate(from, { replace: true })
-    } catch {
-      setError('Email or password is incorrect.')
-    } finally {
-      setSubmitting(false)
+  e.preventDefault()
+  setError(null)
+  setSubmitting(true)
+
+  try {
+    const credential =
+      await signInWithEmailAndPassword(
+        auth,
+        email.trim().toLowerCase(),
+        password
+      )
+
+    if (!credential.user.emailVerified) {
+      navigate('/signup', { replace: true })
+      return
     }
+
+    navigate(from, { replace: true })
+
+  } catch {
+    setError('Email or password is incorrect.')
+  } finally {
+    setSubmitting(false)
   }
+}
 
   return (
     <main className="grid min-h-svh lg:grid-cols-2">
       <section className="hidden flex-col justify-between bg-brand p-12 text-primary-foreground lg:flex">
         <div className="flex items-center gap-3 text-lg font-semibold">
-          <BrandMark className="bg-primary-foreground/15" /> InvoiceFlow
+          <BrandMark className="bg-primary-foreground/15" /> VeriLedger
         </div>
         <div className="max-w-md">
           <h2 className="text-3xl font-semibold leading-tight">From supplier invoice to payment, with an agent doing the checking.</h2>
@@ -66,9 +85,9 @@ export function LoginPage() {
       </section>
 
       <section className="flex items-center justify-center bg-background p-6">
-        <div className="w-full max-w-sm">
+        <div className="w-full max-w-md rounded-2xl border border-border bg-background p-8 shadow-sm">
           <div className="mb-8 flex items-center gap-3 lg:hidden">
-            <BrandMark /> <span className="text-lg font-semibold">InvoiceFlow</span>
+            <BrandMark /> <span className="text-lg font-semibold">VeriLedger</span>
           </div>
           <h1 className="text-2xl font-semibold">Welcome back</h1>
           <p className="mt-1 text-sm text-muted-foreground">Sign in to manage purchase orders, deliveries and invoices.</p>
@@ -122,6 +141,16 @@ export function LoginPage() {
               {submitting && <Loader2 className="animate-spin" />}
               {submitting ? 'Signing in…' : 'Sign in'}
             </Button>
+            <div className="mt-6 text-center text-sm text-muted-foreground">
+                Don't have an account?{' '}
+
+                <Link
+                  to="/signup"
+                  className="font-semibold text-brand hover:underline"
+                >
+                  Sign up
+                </Link>
+              </div>
           </form>
 
           {DEMO_USERS.length > 0 && (
