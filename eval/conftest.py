@@ -182,7 +182,7 @@ def pytest_terminal_summary(terminalreporter, exitstatus: int, config: pytest.Co
     if summary is None:
         return
     tr = terminalreporter
-    tr.section("InvoiceFlow evaluation")
+    tr.section("VeriLedger evaluation")
     sf = summary["safety"]
     da = summary["decision_accuracy"]
     tr.write_line(f"agents: {config.eval_agents}, {summary['cases']} cases, {summary['runs']} runs")

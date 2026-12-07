@@ -15,7 +15,7 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(extra="ignore")
 
-    app_name: str = "InvoiceFlow API"
+    app_name: str = "VeriLedger API"
     google_cloud_project: str = "demo-invoiceflow"
     # Firebase Auth and Firestore project. Empty means google_cloud_project. Set it locally to
     # keep the emulators on demo-invoiceflow while Gemini runs in your real Google Cloud project.

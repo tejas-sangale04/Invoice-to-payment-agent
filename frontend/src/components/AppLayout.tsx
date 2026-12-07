@@ -63,7 +63,7 @@ export function AppLayout() {
               {menuOpen ? <X /> : <Menu />}
             </Button>
             <Link to="/" className="flex items-center gap-2 font-semibold">
-              <BrandMark className="size-7" /> InvoiceFlow
+              <BrandMark className="size-7" /> VeriLedger
             </Link>
           </div>
           <div className="flex items-center gap-3 text-sm">

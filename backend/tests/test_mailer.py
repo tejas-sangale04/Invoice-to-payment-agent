@@ -65,13 +65,29 @@ def test_a_message_has_the_right_headers_and_body() -> None:
     m = SmtpMailer(settings()).build(
         "ap@sharma.in", "Invoice SD-1042", "Please send a credit note."
     )
+
     assert m["From"] == "Brew & Bake Accounts <accounts@example.in>"
+
     assert (m["To"], m["Subject"], m["Reply-To"]) == (
         "ap@sharma.in",
         "Invoice SD-1042",
         "ap@example.in",
     )
-    assert m.get_content().strip() == "Please send a credit note."
+
+    # Verify multipart email structure
+    assert m.get_content_type() == "multipart/alternative"
+
+    # Verify plain-text body
+    plain_body = m.get_body(preferencelist=("plain",))
+
+    assert plain_body is not None
+    assert plain_body.get_content().strip() == "Please send a credit note."
+
+    # Verify HTML body
+    html_body = m.get_body(preferencelist=("html",))
+
+    assert html_body is not None
+    assert "Please send a credit note." in html_body.get_content()
 
 
 def test_starttls_login_then_send() -> None:

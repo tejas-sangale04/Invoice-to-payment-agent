@@ -15,12 +15,12 @@ def send_otp(email, otp, purpose):
 
     is_signup = purpose == "signup"
 
-    subject = "Verify your InvoiceFlow account" if is_signup else "Reset your InvoiceFlow password"
+    subject = "Verify your VeriLedger account" if is_signup else "Reset your VeriLedger password"
 
     heading = "Verify your email." if is_signup else "Reset your password."
 
     description = (
-        "Welcome to InvoiceFlow! You're one step away from smarter, AI-powered invoice management."
+        "Welcome to VeriLedger! You're one step away from smarter, AI-powered invoice management."
         if is_signup
         else "We received a request to reset your password. "
         "Use the verification code below to continue."
@@ -81,9 +81,9 @@ def send_otp(email, otp, purpose):
                                     margin: 0;
                                     font-size: 28px;
                                 ">
-                                    Invoice<span style="
+                                    Veri<span style="
                                         color: #60a5fa;
-                                    ">Flow</span>
+                                    ">Ledger</span>
                                 </h1>
 
                                 <p style="
@@ -185,7 +185,7 @@ def send_otp(email, otp, purpose):
                                     color: #334155;
                                     margin: 0;
                                 ">
-                                    InvoiceFlow
+                                    VeriLedger
                                 </p>
 
                                 <p style="
@@ -200,7 +200,7 @@ def send_otp(email, otp, purpose):
                                     font-size: 11px;
                                 ">
                                     &copy; {datetime.now().year}
-                                    InvoiceFlow. All rights reserved.
+                                    VeriLedger. All rights reserved.
                                 </p>
 
                                 <p style="
@@ -225,7 +225,7 @@ def send_otp(email, otp, purpose):
     message = EmailMessage()
 
     message["From"] = formataddr(
-        (os.getenv("EMAIL_FROM_NAME", "InvoiceFlow"), os.environ["EMAIL_FROM"])
+        (os.getenv("SMTP_FROM_NAME", "VeriLedger"), os.environ["SMTP_FROM_EMAIL"])
     )
 
     message["To"] = email
@@ -233,7 +233,7 @@ def send_otp(email, otp, purpose):
 
     # Plain-text fallback
     message.set_content(
-        f"Your InvoiceFlow verification code is {otp}. This code expires in 5 minutes."
+        f"Your VeriLedger verification code is {otp}. This code expires in 5 minutes."
     )
 
     # HTML email

@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import dashboard, files, health, invoices, master_data, rules, tasks, users
+from app.api.admin import router as admin_router
 from app.api.otp import router as otp_router
 from app.core.config import get_settings
 from app.core.errors import register_error_handlers
@@ -34,6 +35,7 @@ def create_app() -> FastAPI:
     app.include_router(tasks.router)
     app.include_router(files.router)
     app.include_router(otp_router)
+    app.include_router(admin_router)
     return app
 
 

@@ -57,11 +57,18 @@ def send_otp_endpoint(
 ):
 
     email = str(request.email).strip().lower()
+    logger.info("OTP requested. Purpose: %s", request.purpose)
 
     generic_message = "If the account is eligible, a verification code will be sent."
 
     if request.purpose == "signup":
         user = get_firebase_user(authorization)
+
+        if user.disabled:
+            raise HTTPException(
+                status_code=403,
+                detail="Account is disabled",
+            )
 
         if not user.email or user.email.lower() != email:
             raise HTTPException(status_code=403, detail="Email does not match authenticated user")
@@ -72,7 +79,11 @@ def send_otp_endpoint(
     else:
         try:
             user = auth.get_user_by_email(email)
-
+            logger.info(
+                "Firebase user found. Verified: %s, Disabled: %s",
+                user.email_verified,
+                user.disabled,
+            )
             if user.disabled or not user.email_verified:
                 return {
                     "message": generic_message,
@@ -86,7 +97,9 @@ def send_otp_endpoint(
             }
 
     try:
+        logger.info("Starting OTP creation")
         challenge_id = create_otp(email, request.purpose)
+        logger.info("OTP created and sent successfully")
 
         return {"message": generic_message, "challenge_id": challenge_id}
 
@@ -102,7 +115,7 @@ def send_otp_endpoint(
         ) from err
 
     except OTPError as err:
-        logger.warning("OTP delivery failed")
+        logger.exception("OTP delivery failed")
 
         if request.purpose == "forgot-password":
             return {
@@ -133,6 +146,15 @@ def verify_signup_endpoint(
     if not valid:
         raise HTTPException(status_code=400, detail="Invalid or expired OTP")
 
+    # Preserve existing custom claims
+    claims = dict(user.custom_claims or {})
+
+    # Assign staff role only if no role exists
+    if not claims.get("role"):
+        claims["role"] = "staff"
+        auth.set_custom_user_claims(user.uid, claims)
+
+    # Mark email as verified
     auth.update_user(user.uid, email_verified=True)
 
     return {"message": "Email verified successfully"}

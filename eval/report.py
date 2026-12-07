@@ -294,7 +294,7 @@ def markdown(s: dict) -> str:
     m = s["meta"]
     measured = m["agents"] == "gemini"
     out = [
-        f"# InvoiceFlow evaluation, {m['started_at']}",
+        f"# VeriLedger evaluation, {m['started_at']}",
         "",
         f"- Agents: **{m['agents']}**"
         + (f" ({m['model']} on Vertex AI)" if measured else " (ground-truth stand-ins, no Gemini)"),
