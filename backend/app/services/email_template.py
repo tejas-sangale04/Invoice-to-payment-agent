@@ -19,9 +19,7 @@ def render_supplier_email(subject: str, body: str) -> str:
     template = environment.get_template("supplier_discrepancy.html")
 
     paragraphs = [
-        paragraph.strip()
-        for paragraph in re.split(r"\n\s*\n", body.strip())
-        if paragraph.strip()
+        paragraph.strip() for paragraph in re.split(r"\n\s*\n", body.strip()) if paragraph.strip()
     ]
 
     return template.render(

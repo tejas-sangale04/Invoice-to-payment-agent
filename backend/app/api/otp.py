@@ -69,7 +69,7 @@ def send_otp_endpoint(
                 status_code=403,
                 detail="Account is disabled",
             )
-        
+
         if not user.email or user.email.lower() != email:
             raise HTTPException(status_code=403, detail="Email does not match authenticated user")
 

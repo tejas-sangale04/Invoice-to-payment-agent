@@ -87,9 +87,7 @@ class SmtpMailer:
 
             with client:
                 if self.starttls:
-                    client.starttls(
-                        context=ssl.create_default_context()
-                    )
+                    client.starttls(context=ssl.create_default_context())
 
                 if self.username:
                     client.login(
@@ -106,14 +104,11 @@ class SmtpMailer:
             )
 
             raise MailerError(
-                "The mail server refused the login. "
-                "Check SMTP_USERNAME and SMTP_PASSWORD."
+                "The mail server refused the login. Check SMTP_USERNAME and SMTP_PASSWORD."
             ) from exc
 
         except smtplib.SMTPRecipientsRefused as exc:
-            raise MailerError(
-                f"The mail server refused the address {to}."
-            ) from exc
+            raise MailerError(f"The mail server refused the address {to}.") from exc
 
         except (smtplib.SMTPException, OSError) as exc:
             logger.warning(
@@ -121,9 +116,7 @@ class SmtpMailer:
                 type(exc).__name__,
             )
 
-            raise MailerError(
-                f"The email could not be sent ({type(exc).__name__})."
-            ) from exc
+            raise MailerError(f"The email could not be sent ({type(exc).__name__}).") from exc
 
 
 @lru_cache

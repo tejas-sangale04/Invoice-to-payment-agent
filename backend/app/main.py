@@ -2,12 +2,13 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import dashboard, files, health, invoices, master_data, rules, tasks, users
+from app.api.admin import router as admin_router
 from app.api.otp import router as otp_router
 from app.core.config import get_settings
 from app.core.errors import register_error_handlers
 from app.core.logging import configure_logging
 from app.services.firebase import init_firebase
-from app.api.admin import router as admin_router
+
 
 def create_app() -> FastAPI:
     settings = get_settings()
