@@ -63,9 +63,10 @@ def create_purchase_order(
         created_by=user.uid,
     )
 
-    background_tasks.add_task(
-        revalidate_pending_invoices,
-        po.po_number,
+    revalidate_pending_invoices(
+        db=db,
+        po_number=po.po_number,
+        background=background_tasks,
     )
 
     return po
@@ -110,9 +111,10 @@ def update_purchase_order(
         user.uid,
     )
 
-    background_tasks.add_task(
-        revalidate_pending_invoices,
-        po_number,
+    revalidate_pending_invoices(
+        db=db,
+        po_number=po_number,
+        background=background_tasks,
     )
 
     return po
@@ -137,9 +139,10 @@ def create_goods_receipt(
         received_by=user.uid,
     )
 
-    background_tasks.add_task(
-        revalidate_pending_invoices,
-        body.po_number,
+    revalidate_pending_invoices(
+        db=db,
+        po_number=body.po_number,
+        background=background_tasks,
     )
 
     return receipt
