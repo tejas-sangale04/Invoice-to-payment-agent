@@ -133,7 +133,7 @@ export function SuppliersPage() {
   const [adding, setAdding] = useState(false)
   const [editing, setEditing] = useState<Supplier | null>(null)
   const suppliers = useQuery({ queryKey: ['suppliers'], queryFn: () => listSuppliers() })
-  const isAdmin = hasRole(role, 'admin')
+  const isAdmin = hasRole(role, 'staff')
 
   return (
     <>

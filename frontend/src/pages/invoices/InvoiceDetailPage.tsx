@@ -123,7 +123,7 @@ export function InvoiceDetailPage() {
         actions={
           <div className="flex items-center gap-2">
             <StatusBadge status={inv.status} />
-            {hasRole(role, 'manager') && REPROCESSABLE.includes(inv.status) && (
+            {hasRole(role, 'staff') && REPROCESSABLE.includes(inv.status) && (
               <Button size="sm" variant="outline" disabled={reprocess.isPending} onClick={() => reprocess.mutate()}>
                 <RotateCcw /> Reprocess
               </Button>
@@ -164,7 +164,7 @@ export function InvoiceDetailPage() {
           <ErrorState error={reprocess.error} />
         </div>
       )}
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-2 items-start gap-6">
         <Card className="min-h-[32rem] overflow-hidden py-0">
           {file.data ? (
             file.data.content_type.startsWith('image/') ? (
