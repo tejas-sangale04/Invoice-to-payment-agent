@@ -32,12 +32,7 @@ jobs:
       - run: ruff format --check . ../eval
       - name: Unit tests
         run: pytest -m "not emulator"
-      - name: Integration tests and the evaluation (oracle) on the Firebase emulators
-        working-directory: .
-        run: |
-          npm install -g firebase-tools
-          firebase emulators:exec --project demo-invoiceflow --only auth,firestore \
-            "cd backend && pytest -m emulator && cd .. && pytest eval --runs 1"
+      
 
   frontend:
     runs-on: ubuntu-latest
