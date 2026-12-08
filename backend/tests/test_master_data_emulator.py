@@ -29,7 +29,11 @@ def api(monkeypatch: pytest.MonkeyPatch) -> TestClient:
 
 
 def _supplier(api: TestClient, name: str = "Sharma Dairy Pvt Ltd") -> dict:
-    res = api.post("/suppliers", json={"name": name, "email": "ap@sharmadairy.in"}, headers=ADMIN)
+    res = api.post(
+        "/suppliers",
+        json={"name": name, "email": "ap@sharmadairy.in"},
+        headers=STAFF,
+    )
     assert res.status_code == 201, res.text
     return res.json()
 
