@@ -1,0 +1,39 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'asia-south1-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/invoiceflow-web:$COMMIT_SHA'
+      - '--build-arg'
+      - 'VITE_API_URL=${_VITE_API_URL}'
+      - '--build-arg'
+      - 'VITE_FIREBASE_API_KEY=${_VITE_FIREBASE_API_KEY}'
+      - '--build-arg'
+      - 'VITE_FIREBASE_AUTH_DOMAIN=${_VITE_FIREBASE_AUTH_DOMAIN}'
+      - '--build-arg'
+      - 'VITE_FIREBASE_PROJECT_ID=${_VITE_FIREBASE_PROJECT_ID}'
+      - '--build-arg'
+      - 'VITE_USE_AUTH_EMULATOR=false'
+      - './frontend'
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - 'asia-south1-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/invoiceflow-web:$COMMIT_SHA'
+
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: 'gcloud'
+    args:
+      - 'run'
+      - 'deploy'
+      - 'invoiceflow-web'
+      - '--image'
+      - 'asia-south1-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/invoiceflow-web:$COMMIT_SHA'
+      - '--region'
+      - 'asia-south1'
+      - '--project'
+      - '$PROJECT_ID'
+      - '--quiet'
+
+options:
+  logging: CLOUD_LOGGING_ONLY
