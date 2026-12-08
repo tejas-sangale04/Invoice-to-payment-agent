@@ -108,7 +108,7 @@ def delete_invoice(invoice_id: str, db: Db, user: CurrentUser = Manager) -> None
 
 @router.post("/invoices/{invoice_id}/reprocess", response_model=Invoice)
 def reprocess_invoice(
-    invoice_id: str, db: Db, background: BackgroundTasks, user: CurrentUser = Manager
+    invoice_id: str, db: Db, background: BackgroundTasks, user: CurrentUser = Staff
 ) -> Invoice:
     invoice = svc.reprocess(db, invoice_id, user.uid)
     _enqueue_or_fail(db, invoice_id, background)

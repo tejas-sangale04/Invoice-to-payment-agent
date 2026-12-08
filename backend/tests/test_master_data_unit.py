@@ -54,8 +54,9 @@ def test_receipt_rejects_zero_qty() -> None:
 @pytest.mark.parametrize(
     ("method", "path", "token"),
     [
-        ("post", "/suppliers", "staff-token"),
-        ("post", "/suppliers", "manager-token"),
+        ("post", "/suppliers", "norole-token"),
+        ("put", "/suppliers/SUP-1", "staff-token"),
+        ("put", "/suppliers/SUP-1", "manager-token"),
         ("get", "/business-rules", "manager-token"),
         ("put", "/business-rules", "manager-token"),
         ("get", "/suppliers", "norole-token"),

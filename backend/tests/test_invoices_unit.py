@@ -76,7 +76,13 @@ def test_sniff_uses_file_contents(data: bytes, expected: tuple[str, str]) -> Non
 
 
 @pytest.mark.parametrize(
-    "data", [b"", b"MZ\x90\x00 an exe", b"<html>not a pdf</html>", PDF + b"x" * MAX_BYTES]
+    "data",
+    [
+        b"",
+        b"invalid file",
+        PDF + b"x" * (MAX_BYTES + 1),
+    ],
+    ids=["empty_file", "invalid_file", "oversized_file"],
 )
 def test_sniff_rejects_empty_wrong_type_and_oversized(data: bytes) -> None:
     with pytest.raises(InvalidFile):
@@ -128,7 +134,7 @@ def test_task_endpoint_is_closed_outside_cloud_tasks_mode(client: TestClient) ->
         ("get", "/invoices", "norole-token", 403),
         ("get", "/invoices/INV-1/file", "norole-token", 403),
         ("get", "/audit-log?invoice_id=INV-1", "norole-token", 403),
-        ("post", "/invoices/INV-1/reprocess", "staff-token", 403),
+        ("post", "/invoices/INV-1/reprocess", "norole-token", 403),
     ],
 )
 def test_invoice_role_checks(

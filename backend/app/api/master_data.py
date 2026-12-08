@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 
 from app.api.deps import Cursor, Db, Limit
 from app.models.common import Page
@@ -16,6 +16,7 @@ from app.models.master_data import (
 from app.models.user import CurrentUser, Role
 from app.services import master_data as svc
 from app.services.auth import require_role
+from app.services.revalidation import revalidate_pending_invoices
 
 router = APIRouter()
 
@@ -25,7 +26,7 @@ Admin = Depends(require_role(Role.admin))
 
 
 @router.post("/suppliers", response_model=Supplier, status_code=201, tags=["suppliers"])
-def create_supplier(body: SupplierCreate, db: Db, _: CurrentUser = Admin) -> Supplier:
+def create_supplier(body: SupplierCreate, db: Db, _: CurrentUser = Staff) -> Supplier:
     return svc.create_supplier(db, body)
 
 
@@ -44,12 +45,30 @@ def list_suppliers(
 
 
 @router.post(
-    "/purchase-orders", response_model=PurchaseOrder, status_code=201, tags=["purchase orders"]
+    "/purchase-orders",
+    response_model=PurchaseOrder,
+    status_code=201,
+    tags=["purchase orders"],
 )
 def create_purchase_order(
-    body: PurchaseOrderCreate, db: Db, user: CurrentUser = Staff
+    body: PurchaseOrderCreate,
+    db: Db,
+    background_tasks: BackgroundTasks,
+    user: CurrentUser = Staff,
 ) -> PurchaseOrder:
-    return svc.create_purchase_order(db, body, created_by=user.uid)
+
+    po = svc.create_purchase_order(
+        db,
+        body,
+        created_by=user.uid,
+    )
+
+    background_tasks.add_task(
+        revalidate_pending_invoices,
+        po.po_number,
+    )
+
+    return po
 
 
 @router.get("/purchase-orders", response_model=Page[PurchaseOrder], tags=["purchase orders"])
@@ -71,20 +90,59 @@ def get_purchase_order(po_number: str, db: Db, _: CurrentUser = Staff) -> Purcha
     return po
 
 
-@router.put("/purchase-orders/{po_number}", response_model=PurchaseOrder, tags=["purchase orders"])
+@router.put(
+    "/purchase-orders/{po_number}",
+    response_model=PurchaseOrder,
+    tags=["purchase orders"],
+)
 def update_purchase_order(
-    po_number: str, body: PurchaseOrderUpdate, db: Db, user: CurrentUser = Manager
+    po_number: str,
+    body: PurchaseOrderUpdate,
+    db: Db,
+    background_tasks: BackgroundTasks,
+    user: CurrentUser = Manager,
 ) -> PurchaseOrder:
-    return svc.update_purchase_order(db, po_number, body, user.uid)
+
+    po = svc.update_purchase_order(
+        db,
+        po_number,
+        body,
+        user.uid,
+    )
+
+    background_tasks.add_task(
+        revalidate_pending_invoices,
+        po_number,
+    )
+
+    return po
 
 
 @router.post(
-    "/goods-receipts", response_model=GoodsReceipt, status_code=201, tags=["goods receipts"]
+    "/goods-receipts",
+    response_model=GoodsReceipt,
+    status_code=201,
+    tags=["goods receipts"],
 )
 def create_goods_receipt(
-    body: GoodsReceiptCreate, db: Db, user: CurrentUser = Staff
+    body: GoodsReceiptCreate,
+    db: Db,
+    background_tasks: BackgroundTasks,
+    user: CurrentUser = Staff,
 ) -> GoodsReceipt:
-    return svc.create_goods_receipt(db, body, received_by=user.uid)
+
+    receipt = svc.create_goods_receipt(
+        db,
+        body,
+        received_by=user.uid,
+    )
+
+    background_tasks.add_task(
+        revalidate_pending_invoices,
+        body.po_number,
+    )
+
+    return receipt
 
 
 @router.get("/goods-receipts", response_model=Page[GoodsReceipt], tags=["goods receipts"])

@@ -94,10 +94,9 @@ def test_list_filters_by_status_and_paginates(api: TestClient) -> None:
     assert api.get("/invoices/INV-9", headers=STAFF).status_code == 404
 
 
-def test_manager_can_reprocess_and_it_is_audited(api: TestClient) -> None:
+def test_staff_can_reprocess_and_it_is_audited(api: TestClient) -> None:
     upload(api)
-    assert api.post("/invoices/INV-1/reprocess", headers=STAFF).status_code == 403
-    res = api.post("/invoices/INV-1/reprocess", headers=MANAGER)
+    res = api.post("/invoices/INV-1/reprocess", headers=STAFF)
     assert res.status_code == 200
     assert res.json()["status"] == "received"
     # ...and the background job ran it through again.
